@@ -50,4 +50,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" --generate-notes 2>/dev/null || true
-          gh release upload "$GITHUB_REF_NAME" superfetch-* --clobber
+          # Only the archives: the unpacked folders have matching names.
+          shopt -s nullglob
+          gh release upload "$GITHUB_REF_NAME" superfetch-*.tar.gz superfetch-*.zip --clobber
